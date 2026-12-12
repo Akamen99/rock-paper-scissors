@@ -1,0 +1,44 @@
+body{
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: blanchedalmond;
+}
+
+#container{
+    background-color: brown;
+    width: 500px;
+    min-height: 300px;
+    color: burlywood;
+    padding: 10px;
+    border-radius: 20px;
+}
+
+#result{
+    background-color: burlywood;
+    color: black;
+    padding: 5px;
+    margin: 10px;
+    min-height: 30px;
+}
+
+button {
+    font-size: 20px;
+    min-width: 120px;
+    font-weight: bold;
+    border-radius: 15px;
+    margin: 5px;
+    padding: 10px;
+    border: none;
+    background-color: hsl(38, 88%, 48%);
+    color: hsl(212, 100%, 97%);
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+button:hover{
+    background-color: hsl(38, 88%, 60%);
+}
+button:active{
+    background-color: hsl(38, 88%, 40%);
+}
