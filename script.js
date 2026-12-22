@@ -1,7 +1,11 @@
 const container = document.getElementById("container");
 const gameBtn = document.getElementById("play");
 const result = document.getElementById("result");
+const score = document.getElementById("score");
+const displayChoice = document.createElement("div");
 const CHOICES = ["Rock","Paper","Scissor"];
+const MAXSCORE = 5;
+
 
 let playerScore = 0;
 let cpuScore = 0
@@ -20,7 +24,9 @@ document.getElementById("play").addEventListener('click',function(){
 
 function playRound(userchoice){
     let cpuchoice = CHOICES[Math.floor(Math.random()*CHOICES.length)];
-
+    container.insertBefore(displayChoice,result);
+    displayChoice.textContent = `You Chose ${userchoice} | CPU Chose ${cpuchoice}`;
+    
     if(userchoice===cpuchoice){
         result.textContent = "TIE!!";
         return;
@@ -40,5 +46,7 @@ function playRound(userchoice){
         result.textContent= `You Lose! ${cpuchoice} beats ${userchoice}`;
         cpuScore++;
     }
+    score.textContent = `Player: ${playerScore} | ${cpuScore} :CPU`;
 
+    
 }
