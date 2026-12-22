@@ -1,40 +1,44 @@
-const playBtn = document.getElementById("play");
-const container = document.querySelector("#container");
-const rockbtn = document.createElement("button");
-const paperbtn = document.createElement("button");
-const scissorbtn = document.createElement("button");
+const container = document.getElementById("container");
+const gameBtn = document.getElementById("play");
 const result = document.getElementById("result");
-const CHOICES = ['Rock','Paper','Scissor'];
+const CHOICES = ["Rock","Paper","Scissor"];
 
+let playerScore = 0;
+let cpuScore = 0
 
+document.getElementById("play").addEventListener('click',function(){    
+    gameBtn.remove();
 
-function playGame(){
-    playBtn.remove();
-    
-    rockbtn.textContent='Rock';
-    paperbtn.textContent='Paper';
-    scissorbtn.textContent='Scissor';
-    
-    container.append(rockbtn,paperbtn,scissorbtn);
-    rockbtn.addEventListener("click",() => playRound('Rock'));
-    paperbtn.addEventListener("click",() => playRound('Paper'));
-    scissorbtn.addEventListener("click",() => playRound('Scissor'));
-}
+    const buttons = CHOICES.map(choice => {
+        const btn = document.createElement("button");
+        btn.textContent = choice;
+        btn.addEventListener('click',() => playRound(choice));
+        container.append(btn);
+        return btn;
+    })
+});
 
-function playRound(choice){
-    let cpuscore = 0;
-    let userscore = 0;
-    const cpuChoice = CHOICES[Math.floor(Math.random()*3)];
-    
-    if (choice===cpuChoice){
-        result.textContent = "It's a TIE!"
-    }else{
-        switch(choice){
-            case 'Rock': result.textContent = cpuChoice==='Scissor'?"You Win!":"You Lose!"; break;
+function playRound(userchoice){
+    let cpuchoice = CHOICES[Math.floor(Math.random()*CHOICES.length)];
 
-            case 'Paper': result.textContent = cpuChoice==='Rock'?"You Win":"You Lose!"; break;
-
-            case 'Scissor': result.textContent = cpuChoice==='Paper'?"You Win":"You Lose!"; break;
-        }
+    if(userchoice===cpuchoice){
+        result.textContent = "TIE!!";
+        return;
     }
+
+    let win;
+    switch (userchoice) {
+        case "Rock": win=cpuchoice==="Scissor"; break;
+        case "Paper": win=cpuchoice==="Rock"; break;
+        case "Scissor":win=cpuchoice==="Paper"; break;
+    }
+
+    if(win){
+        result.textContent= `You Win! ${userchoice} beats ${cpuchoice}`;
+        playerScore++;
+    }else{
+        result.textContent= `You Lose! ${cpuchoice} beats ${userchoice}`;
+        cpuScore++;
+    }
+
 }

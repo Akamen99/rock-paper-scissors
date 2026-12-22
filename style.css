@@ -15,12 +15,12 @@ body{
     border-radius: 20px;
 }
 
-#result{
-    background-color: burlywood;
-    color: black;
-    padding: 5px;
-    margin: 10px;
-    min-height: 30px;
+#result {
+    color: white;
+    font-weight: bold;
+    padding: 10px;
+    font-size: 20px;
+    min-height: 40px;
 }
 
 button {
