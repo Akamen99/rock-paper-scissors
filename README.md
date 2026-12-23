@@ -1,3 +1,3 @@
 # rock-paper-scissors
 
-Basic Rock Paper Scissors on console
+Basic Rock Paper Scissors with UI and rounds system.

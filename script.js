@@ -6,14 +6,21 @@ const displayChoice = document.createElement("div");
 const CHOICES = ["Rock","Paper","Scissor"];
 const MAXSCORE = 5;
 
+displayChoice.classList.add("display-choice");
 
+let buttons = [];
 let playerScore = 0;
 let cpuScore = 0
 
-document.getElementById("play").addEventListener('click',function(){    
-    gameBtn.remove();
+gameBtn.addEventListener('click',function(){    
+    gameBtn.remove();   
+    result.textContent="";
+    score.textContent="";
+    displayChoice.textContent="";
+    playerScore = 0;
+    cpuScore = 0;
 
-    const buttons = CHOICES.map(choice => {
+    buttons = CHOICES.map(choice => {
         const btn = document.createElement("button");
         btn.textContent = choice;
         btn.addEventListener('click',() => playRound(choice));
@@ -23,7 +30,7 @@ document.getElementById("play").addEventListener('click',function(){
 });
 
 function playRound(userchoice){
-    let cpuchoice = CHOICES[Math.floor(Math.random()*CHOICES.length)];
+    const cpuchoice = CHOICES[Math.floor(Math.random()*CHOICES.length)];
     container.insertBefore(displayChoice,result);
     displayChoice.textContent = `You Chose ${userchoice} | CPU Chose ${cpuchoice}`;
     
@@ -48,5 +55,14 @@ function playRound(userchoice){
     }
     score.textContent = `Player: ${playerScore} | ${cpuScore} :CPU`;
 
+    if(playerScore===MAXSCORE || cpuScore===MAXSCORE){
+        result.textContent= playerScore===5?"You Won the game!":"You Lose the game!";
+
+        buttons.forEach(btn => btn.remove());
+        buttons = [];
+
+        container.insertBefore(gameBtn,result);
+
+    }
     
 }

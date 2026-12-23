@@ -36,7 +36,7 @@ button {
     min-width: 120px;
     font-weight: bold;
     border-radius: 15px;
-    margin: 5px;
+    margin: 15px 10px;
     padding: 10px;
     border: none;
     background-color: hsl(38, 88%, 48%);
@@ -49,4 +49,12 @@ button:hover{
 }
 button:active{
     background-color: hsl(38, 88%, 40%);
+}
+
+.display-choice{
+    font-weight: bold;
+    color: aliceblue;
+    font-size: 15px;
+    letter-spacing: 0.3px;
+    
 }
